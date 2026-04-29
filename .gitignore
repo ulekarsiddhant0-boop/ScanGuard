@@ -1,0 +1,17 @@
+.env
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.pytest_tmp/
+.test-scratch/
+pytest-cache-files-*/
+smoke-project/
+dist/
+build/
+*.egg-info/
+.scanguard/
+reports/
+*.sqlite
+*.db

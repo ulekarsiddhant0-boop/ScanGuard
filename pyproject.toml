@@ -1,0 +1,66 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "scanguard"
+version = "0.1.0"
+description = "Kali Linux terminal recon and vulnerability reporting assistant for authorized security testing."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "OpenAI Codex" }]
+keywords = ["cybersecurity", "reporting", "cli", "defensive", "vulnerability"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Intended Audience :: Information Technology",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: POSIX :: Linux",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.11",
+  "Topic :: Security",
+  "Topic :: Utilities",
+]
+dependencies = [
+  "defusedxml>=0.7.1",
+  "httpx>=0.27.0",
+  "jinja2>=3.1.4",
+  "pydantic>=2.7.0",
+  "python-dotenv>=1.0.1",
+  "rich>=13.7.1",
+  "typer>=0.12.3",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.2.0",
+  "ruff>=0.5.0",
+]
+
+[project.scripts]
+scanguard = "scanguard.cli:app"
+
+[tool.hatch.build]
+include = [
+  "/README.md",
+  "/LICENSE",
+  "/CLAUDE.md",
+  "/scanguard/**/*.py",
+  "/scanguard/reporting/templates/*.j2",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["scanguard"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = ["-p", "no:cacheprovider", "-p", "no:tmpdir"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "N", "RUF"]

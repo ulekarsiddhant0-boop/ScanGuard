@@ -1,0 +1,127 @@
+# Vulnerability Assessment Report
+
+## Executive Summary
+
+{{ payload.executive_summary }}
+
+## Scope
+
+{{ payload.scope }}
+
+## Methodology
+
+{{ payload.methodology }}
+
+## Tools and Imported Evidence
+
+{% for item in payload.tools_and_evidence %}
+- {{ item }}
+{% endfor %}
+
+## Risk Rating Methodology
+
+{{ payload.risk_rating_methodology }}
+
+## Findings Summary Table
+
+| ID | Severity | Title | Asset | Confidence |
+| --- | --- | --- | --- | --- |
+{% for finding in findings_summary %}
+| {{ finding.id }} | {{ finding.severity }} | {{ finding.title }} | {{ finding.asset }} | {{ finding.confidence }} |
+{% endfor %}
+
+## Detailed Findings
+
+{% for finding in payload.findings %}
+### {{ finding.title }}
+
+- Severity: {{ finding.severity.value }}
+- Confidence: {{ finding.confidence.value }}
+- Affected Asset: {{ finding.affected_asset or "-" }}
+- Affected Endpoint: {{ finding.affected_endpoint or "-" }}
+- Affected Port: {{ finding.affected_port or "-" }}
+
+**Description**
+
+{{ finding.description }}
+
+**Evidence**
+
+{% for item in finding.evidence %}
+- {{ item }}
+{% endfor %}
+
+**Technical Impact**
+
+{{ finding.technical_impact or "Needs manual review." }}
+
+**Business Impact**
+
+{{ finding.business_impact or "Needs manual review." }}
+
+**Safe Reproduction Summary**
+
+{{ finding.safe_reproduction_summary or "Manual verification is recommended." }}
+
+**Remediation**
+
+{{ finding.remediation or "Review and remediate according to the affected technology and deployment context." }}
+
+**References**
+
+{% if finding.references %}
+{% for item in finding.references %}
+- {{ item }}
+{% endfor %}
+{% else %}
+- None provided.
+{% endif %}
+
+**False Positive Notes**
+
+{{ finding.false_positive_notes or "No specific false positive notes recorded." }}
+
+{% endfor %}
+## Prioritized Fix Roadmap
+
+{% if payload.prioritized_fix_roadmap_summary %}
+{{ payload.prioritized_fix_roadmap_summary }}
+
+{% endif %}
+
+Immediate:
+{% if payload.prioritized_fix_roadmap.immediate %}
+{% for item in payload.prioritized_fix_roadmap.immediate %}
+- {{ item }}
+{% endfor %}
+{% else %}
+- No critical or high-severity findings were present in the analyzed data set.
+{% endif %}
+
+Short-term:
+{% if payload.prioritized_fix_roadmap.short_term %}
+{% for item in payload.prioritized_fix_roadmap.short_term %}
+- {{ item }}
+{% endfor %}
+{% else %}
+- No medium-severity findings were present in the analyzed data set.
+{% endif %}
+
+Long-term:
+{% if payload.prioritized_fix_roadmap.long_term %}
+{% for item in payload.prioritized_fix_roadmap.long_term %}
+- {{ item }}
+{% endfor %}
+{% else %}
+- No low or informational findings were present in the analyzed data set.
+{% endif %}
+
+## Appendix
+
+- Imported files:
+{% for item in payload.metadata.imported_files %}
+- {{ item.path }} (sha256: {{ item.sha256 }})
+{% endfor %}
+- Generated timestamp: {{ payload.metadata.generated_at.isoformat() }}
+- Report version: {{ payload.metadata.report_version }}
+- Tool notes: ScanGuard imports existing evidence only and does not perform active scanning in v1.

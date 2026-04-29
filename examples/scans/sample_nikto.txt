@@ -1,0 +1,5 @@
+- Nikto v2.5.0
+- Target Host: college-site.example
++ /login: X-Frame-Options header is not present.
++ OSVDB-3092: /admin/: This might be interesting.
++ Server header leaks version: nginx/1.24.0

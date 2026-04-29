@@ -1,0 +1,30 @@
+[
+  {
+    "target": "https://college-site.example",
+    "plugins": {
+      "Apache": {
+        "string": [
+          "Apache/2.4.57 (Ubuntu)"
+        ],
+        "version": [
+          "2.4.57"
+        ]
+      },
+      "JQuery": {
+        "version": [
+          "1.12.4"
+        ]
+      },
+      "PHP": {
+        "version": [
+          "5.6.40"
+        ]
+      },
+      "Country": {
+        "string": [
+          "US"
+        ]
+      }
+    }
+  }
+]
