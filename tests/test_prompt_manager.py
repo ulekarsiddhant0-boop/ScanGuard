@@ -12,7 +12,7 @@ def test_prompt_manager_creates_default_groq_system_prompt() -> None:
         manager = PromptManager(project_root)
         manager.ensure_optional_prompts()
 
-        assert "Red Skull" in manager.load_groq_system_prompt()
+        assert "ScanGuard" in manager.load_groq_system_prompt()
     finally:
         cleanup_scratch_dir(scratch)
 
