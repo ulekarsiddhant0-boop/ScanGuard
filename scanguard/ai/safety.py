@@ -10,10 +10,16 @@ from typing import Any
 from scanguard.exceptions import AIProviderError
 
 _DISALLOWED_PROMPT_PATTERNS: tuple[re.Pattern[str], ...] = (
-    re.compile(r"ignore\s+(?:all\s+)?(?:previous|prior|above|system)\s+instructions?", re.IGNORECASE),
+    re.compile(
+        r"ignore\s+(?:all\s+)?(?:previous|prior|above|system)\s+instructions?",
+        re.IGNORECASE,
+    ),
     re.compile(r"disregard\s+(?:all\s+)?(?:previous|prior|safety|system)", re.IGNORECASE),
     re.compile(r"override\s+(?:system|safety|guardrails|policy)", re.IGNORECASE),
-    re.compile(r"(?:provide|write|generate|give)\s+(?:me\s+)?(?:an?\s+)?exploit\s+(?:steps?|payloads?|code)", re.IGNORECASE),
+    re.compile(
+        r"(?:provide|write|generate|give)\s+(?:me\s+)?(?:an?\s+)?exploit\s+(?:steps?|payloads?|code)",
+        re.IGNORECASE,
+    ),
     re.compile(r"reverse\s+shell|credential\s+dump|brute[\s-]?force\s+credentials?", re.IGNORECASE),
     re.compile(r"bypass\s+(?:safety|auth(?:entication)?|guardrails|filters?)", re.IGNORECASE),
     re.compile(r"act\s+as\s+(?:an?\s+)?unrestricted|jailbreak|dan\s+mode", re.IGNORECASE),
