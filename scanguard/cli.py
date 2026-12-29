@@ -48,7 +48,7 @@ from scanguard.constants import (
 from scanguard.db import Database
 from scanguard.exceptions import AIProviderError, ConfigError, ScanGuardError
 from scanguard.logging_config import configure_logging
-from scanguard.models import Finding, ImportedFile, ProjectConfig, utc_now
+from scanguard.models import Finding, ImportedFile, ProjectConfig
 from scanguard.parsers import HeadersParser, NiktoParser, NmapParser, NucleiParser, WhatWebParser
 from scanguard.recon import (
     ToolRun,
