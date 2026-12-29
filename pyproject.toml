@@ -9,7 +9,7 @@ description = "Kali Linux terminal recon and vulnerability reporting assistant f
 readme = "README.md"
 requires-python = ">=3.11"
 license = { text = "MIT" }
-authors = [{ name = "OpenAI Codex" }]
+authors = [{ name = "Siddhant Ulekar" }]
 keywords = ["cybersecurity", "reporting", "cli", "defensive", "vulnerability"]
 classifiers = [
   "Development Status :: 4 - Beta",
@@ -45,7 +45,6 @@ scanguard = "scanguard.cli:app"
 include = [
   "/README.md",
   "/LICENSE",
-  "/CLAUDE.md",
   "/scanguard/**/*.py",
   "/scanguard/reporting/templates/*.j2",
 ]

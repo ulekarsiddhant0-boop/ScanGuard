@@ -121,7 +121,7 @@ def run_recon_tools(target: ReconTarget, output_dir: Path, timeout: int = 900) -
     runs.append(
         _run_if_available(
             "curl",
-            ["curl", "-k", "-L", "-I", "--max-time", "20", target.web_url],
+            ["curl", "-L", "-I", "--max-time", "20", target.web_url],
             output_dir / "headers.txt",
             output_dir / "curl.log",
             timeout,
