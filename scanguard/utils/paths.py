@@ -150,7 +150,6 @@ def resolve_report_output(project_root: Path, output: str | None) -> Path:
         return reports_dir(project_root)
 
     raw_path = Path(output)
-    base = Path.cwd() if not raw_path.is_absolute() else Path(os.sep)
 
     if raw_path.is_absolute():
         return safe_resolve(project_root, raw_path)
